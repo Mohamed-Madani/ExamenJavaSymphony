@@ -2,28 +2,33 @@
 
 namespace App\Dto;
 
-use App\Entity\Stock;
-use App\Enum\TypeMateriel;
+use App\Entity\Reservation;
 
 final readonly class MaterielListDto
 {
     public function __construct(
-        public TypeMateriel $type,
-        public string $libelle,
-        public int $quantiteTotale,
-        public int $quantiteReservee,
-        public int $quantiteDisponible,
+        public string $reference,
+        public string $client,
+        public string $telephone,
+        public string $materiel,
+        public int $quantite,
+        public \DateTimeImmutable $du,
+        public \DateTimeImmutable $au,
+        public string $statut,
     ) {
     }
 
-    public static function fromEntity(Stock $stock): self
+    public static function fromReservation(Reservation $reservation): self
     {
         return new self(
-            $stock->getType(),
-            $stock->getType()->libelle(),
-            $stock->getQuantiteTotale(),
-            $stock->getQuantiteReservee(),
-            $stock->getQuantiteDisponible(),
+            $reservation->getReference(),
+            $reservation->getClient()->getNom(),
+            $reservation->getClient()->getTelephone(),
+            $reservation->getStock()->getType()->libelle(),
+            $reservation->getQuantite(),
+            $reservation->getDateDebut(),
+            $reservation->getDateFin(),
+            $reservation->getStatut()->value,
         );
     }
 }
