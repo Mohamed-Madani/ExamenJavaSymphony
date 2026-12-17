@@ -3,12 +3,16 @@
 namespace App\Entity;
 
 use App\Enum\StatutReservation;
+use App\Entity\Stock;
 use App\Repository\ReservationRepository;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\Trait\TimestampableTrait;
 
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Reservation
 {
+    use TimestampableTrait;
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -23,7 +27,7 @@ class Reservation
 
     #[ORM\ManyToOne(inversedBy: 'reservations')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Materiel $materiel = null;
+    private ?Stock $stock = null;
 
     #[ORM\Column]
     private ?int $quantite = null;
@@ -55,11 +59,13 @@ class Reservation
         return $this;
     }
 
-    public function getMateriel(): ?Materiel { return $this->materiel; }
+    public function getStock(): ?Stock {
+        return $this->stock;
+        }
 
-    public function setMateriel(?Materiel $materiel): static
+    public function setStock(?Stock $stock): static
     {
-        $this->materiel = $materiel;
+        $this->stock = $stock;
         return $this;
     }
 
