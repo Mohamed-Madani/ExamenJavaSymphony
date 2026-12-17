@@ -20,3 +20,10 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> personnel ###
+/.idea/
+/.vscode/
+.DS_Store
+*.log
+###< personnel ###
